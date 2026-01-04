@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini D2 Renderer",
+  "version": "1.1",
+  "description": "Render D2 code blocks as SVG directly in Gemini chat.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/styles.css"]
+    }
+  ],
+  "sandbox": {
+    "pages": ["src/sandbox.html"]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+    "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval' 'unsafe-inline' 'wasm-unsafe-eval';"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["src/sandbox.html", "lib/d2.wasm", "lib/wasm_exec.js"],
+      "matches": ["https://gemini.google.com/*"]
+    }
+  ]
+}
